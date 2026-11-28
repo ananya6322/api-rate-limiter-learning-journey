@@ -1,0 +1,54 @@
+
+# API Rate Limiter & In-Memory Cache Proxy
+
+Welcome to my learning journey!
+
+I am currently learning the fundamental concepts
+and technologies required to build an
+API Rate Limiter & In-Memory Cache Proxy
+using Python.
+
+Instead of directly jumping into coding,
+I am following a learn-first, build-later approach
+to understand the concepts properly.
+
+## Learning Goals
+
+- Understand APIs and HTTP
+- Learn client-server communication
+- Understand HTTP methods and status codes
+- Learn JSON and Python API requests
+- Understand rate limiting
+- Understand in-memory caching
+- Learn proxy architecture
+
+## Learning Roadmap
+
+### Phase 1: Foundations
+- API Fundamentals
+- HTTP and HTTPS
+- HTTP Methods
+- HTTP Status Codes
+- JSON
+- Python Requests
+- Client-Server Architecture
+
+### Phase 2: Core Concepts
+Coming Soon!
+
+### Phase 3: Practical Implementation
+Coming Soon!
+
+## Technologies
+
+- Python
+- FastAPI
+- HTTPX
+- Git
+- GitHub
+
+## Goal
+
+To understand the concepts, practice them,
+and eventually build a working API
+Rate Limiter & In-Memory Cache Proxy.
