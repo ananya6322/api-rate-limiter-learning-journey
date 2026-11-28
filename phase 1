@@ -1,0 +1,13 @@
+api-rate-limiter-learning-journey/
+│
+├── README.md
+│
+├── Phase-1-Foundations/
+│   │
+│   ├── Lesson-1.1-Client-and-Server.md
+│   │
+│   ├── Lesson-1.2-API-and-How-It-Works.md
+│   │
+│   └── Lesson-1.3-HTTP-and-HTTPS.md
+│
+└── Practice/
