@@ -1,0 +1,425 @@
+# Lesson 1.4 – Understanding HTTP Methods
+
+## 1. What are HTTP Methods?
+
+HTTP Methods are actions that tell a server what the client wants to do with a particular resource.
+
+In simple words:
+
+HTTP Methods tell the server what action should be performed when a client sends an HTTP request.
+
+For example, when we use an online shopping application:
+
+- We use GET to view products.
+- We use POST to create a new order.
+- We use PUT to replace existing information.
+- We use PATCH to update specific information.
+- We use DELETE to remove information.
+
+HTTP Methods are an important part of API communication.
+
+## 2. Why do we need HTTP Methods?
+
+HTTP Methods help clients and servers understand what action needs to be performed.
+
+They are useful for:
+
+1. Retrieving information from a server.
+2. Creating new resources.
+3. Updating existing resources.
+4. Deleting resources.
+5. Managing communication between applications.
+
+Without HTTP Methods, the server would not have a standardized way to understand the intended action of a request.
+
+## 3. Types of HTTP Methods
+
+The most commonly used HTTP Methods are:
+
+- GET
+- POST
+- PUT
+- PATCH
+- DELETE
+
+Let's understand each one.
+
+## 4. GET Method
+
+GET is used to retrieve or fetch information from a server.
+
+In simple words:
+
+GET means asking the server to provide information.
+
+### Example
+
+Suppose we have an API endpoint:
+
+`https://example.com/users`
+
+When a client sends a GET request to this endpoint, the server returns user information.
+
+### HTTP Request
+
+```http
+GET /users HTTP/1.1
+Host: example.com
+Accept: application/json
+```
+
+### Possible Response
+
+```json
+{
+    "id": 1,
+    "name": "Ananya",
+    "email": "ananya@example.com"
+}
+```
+
+### Real-life example
+
+When you open your Instagram profile and view your posts, the application retrieves information from the server.
+
+### Important points
+
+- GET is used to retrieve data.
+- It should not modify the server's resource state.
+- GET requests are considered safe.
+- GET requests are idempotent.
+
+## 5. POST Method
+
+POST is used to submit data to a server, commonly to create a new resource.
+
+In simple words:
+
+POST means sending information to the server.
+
+### Example
+
+Suppose a user wants to register on a website.
+
+The application sends the user's information to the server using POST.
+
+### HTTP Request
+
+```http
+POST /users HTTP/1.1
+Host: example.com
+Content-Type: application/json
+```
+
+### Request Body
+
+```json
+{
+    "name": "Ananya",
+    "email": "ananya@example.com"
+}
+```
+
+### Possible Response
+
+```json
+{
+    "id": 101,
+    "name": "Ananya",
+    "message": "User created successfully"
+}
+```
+
+### Real-life example
+
+When you create an account on Instagram or another application, the application may send your registration information using a POST request.
+
+### Important points
+
+- POST is commonly used to create resources.
+- It sends data to the server.
+- Data is commonly included in the request body.
+- POST is generally not idempotent.
+
+## 6. PUT Method
+
+PUT is used to create or completely replace a resource at a specified location, depending on the API implementation.
+
+In simple words:
+
+PUT generally replaces the existing resource with the new representation you provide.
+
+### Example
+
+Suppose a user has the following information:
+
+```json
+{
+    "name": "Ananya",
+    "email": "old@example.com",
+    "city": "Delhi"
+}
+```
+
+Now the user wants to replace the existing information.
+
+### HTTP Request
+
+```http
+PUT /users/1 HTTP/1.1
+Host: example.com
+Content-Type: application/json
+```
+
+### Request Body
+
+```json
+{
+    "name": "Ananya",
+    "email": "new@example.com",
+    "city": "Mumbai"
+}
+```
+
+The server processes the request and replaces the resource with the new representation.
+
+### Important points
+
+- PUT is used to create or replace a resource.
+- It generally replaces the complete resource representation.
+- PUT is idempotent.
+
+## 7. PATCH Method
+
+PATCH is used to partially update an existing resource.
+
+In simple words:
+
+PATCH means changing only the required information instead of replacing the entire resource.
+
+### Example
+
+Suppose a user's existing information is:
+
+```json
+{
+    "name": "Ananya",
+    "email": "old@example.com",
+    "city": "Delhi"
+}
+```
+
+Now the user wants to change only the city.
+
+### HTTP Request
+
+```http
+PATCH /users/1 HTTP/1.1
+Host: example.com
+Content-Type: application/json
+```
+
+### Request Body
+
+```json
+{
+    "city": "Mumbai"
+}
+```
+
+The server updates the city while keeping the other information unchanged.
+
+### Important points
+
+- PATCH is used for partial updates.
+- It modifies only the specified fields, according to the API's patch implementation.
+- PATCH is not necessarily idempotent, although it can be designed to be idempotent.
+
+## 8. DELETE Method
+
+DELETE is used to remove a particular resource from the server.
+
+In simple words:
+
+DELETE means asking the server to remove information.
+
+### Example
+
+Suppose we want to delete a user with ID 1.
+
+### HTTP Request
+
+```http
+DELETE /users/1 HTTP/1.1
+Host: example.com
+```
+
+### Possible Response
+
+```http
+HTTP/1.1 204 No Content
+```
+
+This means the request was successful and there is no response body.
+
+### Real-life example
+
+When you delete a post from a social media application, the application may send a DELETE request to the backend.
+
+### Important points
+
+- DELETE is used to remove a resource.
+- It is generally idempotent.
+- Repeating the same DELETE request should leave the resource in the same final state, even if the responses differ.
+
+## 9. Difference Between HTTP Methods
+
+| Method | Purpose | Example |
+|---|---|---|
+| GET | Retrieve data | View user details |
+| POST | Create or submit data | Register a user |
+| PUT | Replace a resource | Replace user details |
+| PATCH | Partially update data | Change user email |
+| DELETE | Remove a resource | Delete a user |
+
+## 10. What is Idempotency?
+
+Idempotency is an important concept in HTTP.
+
+An HTTP method is called idempotent if performing the same request multiple times has the same intended effect on the server's resource state as performing it once.
+
+For example:
+
+Suppose you send the same PUT request five times.
+
+The resource ends up with the same updated information as it would after sending the request once.
+
+### Idempotent methods
+
+- GET
+- PUT
+- DELETE
+
+### Non-idempotent method
+
+- POST (generally)
+
+PATCH may or may not be idempotent, depending on how the operation is designed.
+
+## 11. What is a Safe HTTP Method?
+
+A safe HTTP method is a method that is intended only to retrieve information and should not request changes to the server's resource state.
+
+Examples:
+
+- GET
+- HEAD
+- OPTIONS
+
+GET is the most commonly used safe method.
+
+## 12. How HTTP Methods Work in Our Project
+
+Our project is called API Rate Limiter & In-Memory Cache Proxy.
+
+HTTP Methods are important because our proxy needs to understand what type of request the client is sending.
+
+For example:
+
+### GET Request
+
+When a client sends a GET request, our proxy can check whether the requested response is already available in the cache.
+
+If the response exists, it can return the cached data.
+
+If the response does not exist, it forwards the request to the backend server.
+
+### POST Request
+
+When a client sends a POST request, our proxy forwards the request to the backend server after applying the required request checks.
+
+POST requests are generally not cached in our initial project design.
+
+### PUT and PATCH Requests
+
+These methods are used to update resources on the backend server.
+
+Our proxy needs to forward these requests correctly.
+
+### DELETE Request
+
+This method is used to delete a resource.
+
+Our proxy forwards the request to the backend server.
+
+The cache may also need to be invalidated when a resource is updated or deleted, so that outdated information is not returned.
+
+## 13. Important Interview Questions
+
+**Q1. What are HTTP Methods?**
+
+HTTP Methods define the action that a client wants to perform on a server resource.
+
+**Q2. What is the purpose of GET?**
+
+GET is used to retrieve information from a server.
+
+**Q3. What is the difference between GET and POST?**
+
+GET retrieves information, whereas POST submits data to the server and is commonly used to create resources.
+
+**Q4. What is the difference between PUT and PATCH?**
+
+PUT generally replaces a complete resource representation, whereas PATCH applies partial modifications.
+
+**Q5. What is DELETE used for?**
+
+DELETE is used to remove a resource from the server.
+
+**Q6. What is idempotency?**
+
+Idempotency means that repeating the same request has the same intended effect on the server's resource state as performing it once.
+
+**Q7. Which HTTP methods are idempotent?**
+
+GET, HEAD, OPTIONS, PUT and DELETE are idempotent. PATCH is not necessarily idempotent.
+
+**Q8. Is POST idempotent?**
+
+POST is generally not idempotent because repeating the same request may create multiple resources or trigger the operation multiple times.
+
+**Q9. Which HTTP method is used to partially update information?**
+
+PATCH.
+
+**Q10. Which HTTP method is used to retrieve information?**
+
+GET.
+
+**Q11. Can GET requests have a request body?**
+
+HTTP does not define a generally useful meaning for GET request content, and some implementations may reject it. Query parameters are commonly used to provide GET request inputs.
+
+**Q12. Why are HTTP Methods important in our project?**
+
+They help our proxy identify the type of client request and decide how to handle, forward and potentially cache it.
+
+## 14. What I Learned
+
+- Understood the meaning of HTTP Methods.
+- Learned the purpose of GET, POST, PUT, PATCH and DELETE.
+- Understood the difference between PUT and PATCH.
+- Learned the concept of idempotency.
+- Understood safe HTTP methods.
+- Learned how different HTTP Methods are used in real-world applications.
+- Connected HTTP Methods with our API Rate Limiter & In-Memory Cache Proxy.
+
+## 15. Connection to My Project
+
+HTTP Methods are important for building our API Rate Limiter & In-Memory Cache Proxy because the proxy needs to understand and handle different types of incoming requests.
+
+Understanding these methods will help me implement request handling, caching rules, backend forwarding and cache invalidation correctly.
+
+---
+
+**End of Lesson 1.4**
