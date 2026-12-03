@@ -1,0 +1,205 @@
+# Lesson 1.6 – Understanding HTTP Status Codes
+
+## What are HTTP Status Codes?
+
+While learning how APIs work, I came across HTTP Status Codes. These are basically three-digit numbers that a server sends back to the client to tell whether a request was successful or something went wrong.
+
+For example, when we open a website or send a request to an API, the server responds with a status code. This code helps us understand what happened to our request.
+
+Some examples:
+- `200 OK` – Everything worked successfully.
+- `404 Not Found` – The requested page or resource was not found.
+- `500 Internal Server Error` – Something went wrong on the server.
+- `429 Too Many Requests` – Too many requests were sent in a short time.
+
+## Types of HTTP Status Codes
+
+I learned that HTTP Status Codes are divided into five main categories.
+
+| Status Code | Meaning |
+|---|---|
+| 1xx | Informational |
+| 2xx | Success |
+| 3xx | Redirection |
+| 4xx | Client Error |
+| 5xx | Server Error |
+
+### 1. 1xx – Informational
+
+These codes tell the client that the server has received the request and is still processing it.
+
+Example:
+- `100 Continue` – The client can continue sending the request.
+
+### 2. 2xx – Success
+
+These codes mean that the request was received and processed successfully.
+
+Some common codes:
+
+- `200 OK` – The request was successful.
+- `201 Created` – A new resource was successfully created.
+- `204 No Content` – The request was successful, but the server has no content to return.
+
+### 3. 3xx – Redirection
+
+These codes mean that the client needs to take another action, usually by accessing a different URL.
+
+Some examples:
+
+- `301 Moved Permanently` – The resource has permanently moved to another URL.
+- `302 Found` – The resource is temporarily available at another URL.
+- `304 Not Modified` – The resource has not changed, so the client can use its cached copy when appropriate.
+
+### 4. 4xx – Client Errors
+
+These errors usually happen when there is something wrong with the request sent by the client.
+
+Some common examples:
+
+- `400 Bad Request` – The request contains invalid information.
+- `401 Unauthorized` – Authentication is required or has failed.
+- `403 Forbidden` – The server does not allow access to the requested resource.
+- `404 Not Found` – The requested resource does not exist.
+- `405 Method Not Allowed` – The requested HTTP method is not allowed.
+- `429 Too Many Requests` – The client has sent too many requests within a particular time.
+
+### 5. 5xx – Server Errors
+
+These errors happen when the server faces a problem while processing a request.
+
+Some common examples:
+
+- `500 Internal Server Error` – Something unexpected went wrong on the server.
+- `502 Bad Gateway` – A gateway or proxy received an invalid response from another server.
+- `503 Service Unavailable` – The server is temporarily unable to handle requests.
+- `504 Gateway Timeout` – The gateway did not receive a response from the backend server in time.
+
+## Difference Between 4xx and 5xx
+
+At first, both categories may look similar because both represent errors. But there is an important difference.
+
+- **4xx errors:** Usually indicate a problem with the client's request.
+- **5xx errors:** Usually indicate a problem on the server side.
+
+For example, if I request a page that does not exist, I may get `404`. But if the server itself crashes while processing my request, I may get `500`.
+
+## Understanding 429 Too Many Requests
+
+This is one of the most important status codes for my project.
+
+`429 Too Many Requests` means that a client has sent more requests than the system allows within a specific time.
+
+For example, imagine an API allows only 5 requests per minute from one client.
+
+- First 5 requests – Allowed.
+- 6th request – Rejected.
+
+The server can respond with:
+
+`429 Too Many Requests`
+
+It may also send a `Retry-After` header to tell the client when it can try again.
+
+This is how a rate limiter helps control the number of incoming requests.
+
+## Connection with My Project
+
+My project is **API Rate Limiter & In-Memory Cache Proxy**.
+
+While learning about status codes, I understood how they will be useful in my project.
+
+The proxy server will sit between the client and the backend API.
+
+Here is how it will work:
+
+1. The client sends a request to the proxy.
+2. The proxy checks whether the client has crossed the allowed request limit.
+3. If the limit is exceeded, the proxy returns `429 Too Many Requests`.
+4. If the request is allowed, the proxy checks whether the response is already stored in the cache.
+5. If the data is available in the cache, it returns the stored response.
+6. If the data is not available, the proxy forwards the request to the backend API.
+7. The response is then returned to the client.
+
+Some status codes that may be useful in this project:
+
+| Status Code | Where it can be useful |
+|---|---|
+| 200 | When a request is successful |
+| 201 | When a resource is created |
+| 400 | When the client sends an invalid request |
+| 401 | When authentication is missing or invalid |
+| 403 | When access is not allowed |
+| 404 | When a resource is not found |
+| 429 | When the rate limit is exceeded |
+| 500 | When an unexpected error occurs in the proxy |
+| 502 | When the backend gives an invalid response |
+| 504 | When the backend takes too long to respond |
+
+One thing I learned is that `429` is especially important for a rate limiter because it tells the client that it has exceeded the allowed request limit.
+
+## A Simple Real-Life Example
+
+Imagine using a college website to check your examination results.
+
+- If your result is available, the website may return `200 OK`.
+- If the result page does not exist, it may return `404 Not Found`.
+- If you send too many requests in a short time, the website may return `429 Too Many Requests`.
+- If the website server is temporarily down, it may return `503 Service Unavailable`.
+
+So, status codes help us understand what is happening behind the scenes whenever we communicate with a server.
+
+## What I Learned from This Lesson
+
+In this lesson, I learned:
+
+- What HTTP Status Codes are and why they are used.
+- The five main categories of status codes.
+- The difference between client errors and server errors.
+- Some commonly used HTTP status codes.
+- Why `429 Too Many Requests` is important.
+- How status codes will be used in my API Rate Limiter project.
+
+## Interview Questions I Practiced
+
+**1. What are HTTP Status Codes?**
+
+They are three-digit numbers returned by a server to describe the result of an HTTP request.
+
+**2. What are the five categories of HTTP Status Codes?**
+
+1xx – Informational, 2xx – Success, 3xx – Redirection, 4xx – Client Error, and 5xx – Server Error.
+
+**3. What does 200 OK mean?**
+
+It means the request was successful.
+
+**4. What is the difference between 401 and 403?**
+
+401 means authentication is required or has failed. 403 means the server refuses to allow access.
+
+**5. What does 404 Not Found mean?**
+
+It means the requested resource could not be found.
+
+**6. What is 429 Too Many Requests?**
+
+It means the client has sent more requests than the allowed limit within a particular time.
+
+**7. Why is 429 important in a rate limiter?**
+
+It is used to inform the client that it has exceeded the allowed request limit.
+
+**8. What is the difference between 4xx and 5xx?**
+
+4xx usually indicates a client request problem, while 5xx indicates a server-side problem.
+
+**9. What is the difference between 502 and 504?**
+
+502 means the gateway received an invalid response from the backend. 504 means the gateway did not receive a response in time.
+
+---
+
+**Progress Update:** Unit 1 – Lesson 1.6 Completed
+
+**Next Up:** Lesson 1.7 – Understanding Proxy Servers
