@@ -1,0 +1,152 @@
+# Lesson 1.7: Proxy Server
+
+## 1. What is a Proxy Server?
+
+A proxy server is an intermediate server that acts as a bridge between a client and another server.
+
+Instead of communicating directly with the destination server, the client sends its request to the proxy server. The proxy then processes the request and forwards it to the destination server when needed.
+
+The response from the destination server is sent back through the proxy to the client.
+
+In simple words, a proxy server works like a middleman between a client and a server.
+
+## 2. How Does a Proxy Server Work?
+
+The basic working process of a proxy server is:
+
+1. The client sends a request.
+2. The request reaches the proxy server.
+3. The proxy receives and processes the request.
+4. The proxy forwards the request to the destination server.
+5. The destination server processes the request.
+6. The server sends a response to the proxy.
+7. The proxy sends the response back to the client.
+
+**Simple Flow:**
+
+Client → Proxy Server → Backend Server
+
+Backend Server → Proxy Server → Client
+
+## 3. Real-Life Example
+
+Imagine you want to visit a website through a college network.
+
+Instead of your computer communicating directly with the website, the request may first go through the college's proxy server.
+
+The proxy server receives your request and forwards it to the website. After receiving the website's response, it sends the response back to your computer.
+
+This is similar to asking a person to collect information from somewhere and bring it back to you.
+
+## 4. Why Do We Use Proxy Servers?
+
+Proxy servers are used for different purposes:
+
+- **Security:** They can help control and monitor network traffic.
+- **Privacy:** Some proxies can hide the client's original IP address from the destination server.
+- **Caching:** They can store frequently requested data and return it without contacting the destination server again.
+- **Access Control:** They can restrict access to certain websites or resources.
+- **Traffic Management:** They can help control and manage incoming requests.
+
+The exact features depend on the type and configuration of the proxy.
+
+## 5. Types of Proxy Servers
+
+### 1. Forward Proxy
+
+A forward proxy sits between a client and the internet.
+
+It receives requests from clients and forwards them to external servers.
+
+**Example:** A college network using a proxy to manage students' internet access.
+
+### 2. Reverse Proxy
+
+A reverse proxy sits in front of one or more backend servers.
+
+Clients send requests to the reverse proxy, which forwards them to the appropriate backend server.
+
+**Example:** A website using a reverse proxy to manage incoming traffic.
+
+### Difference Between Forward Proxy and Reverse Proxy
+
+| Forward Proxy | Reverse Proxy |
+|---|---|
+| Works on behalf of clients. | Works in front of backend servers. |
+| Sits between clients and external servers. | Sits between clients and backend servers. |
+| Can control outgoing requests. | Can manage incoming requests. |
+| Example: College internet proxy. | Example: Website traffic management. |
+
+## 6. What is a Proxy Server in Our Project?
+
+Our project is called **API Rate Limiter & In-Memory Cache Proxy**.
+
+In this project, we will build a proxy server using Python.
+
+It will work as an intermediate layer between the client and the backend API.
+
+Instead of allowing clients to communicate directly with the backend API, their requests will first reach our proxy.
+
+Our proxy will perform two important tasks:
+
+1. Rate Limiting
+2. In-Memory Caching
+
+### How Our Project Proxy Will Work
+
+1. The client sends an API request to our proxy.
+2. The proxy receives the request.
+3. The rate limiter checks whether the client has exceeded the allowed request limit.
+4. If the limit is exceeded, the proxy returns `429 Too Many Requests`.
+5. If the request is allowed, the proxy checks the cache.
+6. If the requested data is available in the cache, the proxy returns it directly.
+7. If the data is not available in the cache, the proxy forwards the request to the backend API.
+8. The backend API processes the request and sends a response.
+9. The proxy may store the response in memory for future requests.
+10. Finally, the proxy sends the response to the client.
+
+## 7. Understanding the Project Architecture
+
+The basic architecture of our project will look like this:
+
+```text
+             CLIENT
+                |
+                v
+          PROXY SERVER
+                |
+                v
+          RATE LIMITER
+                |
+                v
+           CACHE CHECK
+                |
+          +-----+-----+
+          |           |
+       CACHE HIT   CACHE MISS
+          |           |
+          v           v
+      RETURN       BACKEND API
+      CACHED           |
+      RESPONSE         v
+                    RESPONSE
+                       |
+                       v
+                 STORE IN CACHE
+                       |
+                       v
+                 RETURN RESPONSE
+                       |
+                       v
+                     CLIENT
+```
+
+This architecture helps us understand how all the components will work together.
+
+## 8. Proxy Server vs API Gateway
+
+A proxy server mainly forwards requests between clients and servers.
+
+An API Gateway is a more specialized entry point for APIs. It can provide features such as authentication, rate limiting, routing, monitoring, and request transformation.
+
+Our project is a small API proxy that will implement selected API Gateway-like features, especially rate limiting
