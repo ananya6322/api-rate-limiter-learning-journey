@@ -10,7 +10,7 @@ HTTP Methods tell the server what action should be performed when a client sends
 
 For example, when we use an online shopping application:
 
-- We use GET to view products.
+- We use GET to view products...
 - We use POST to create a new order.
 - We use PUT to replace existing information.
 - We use PATCH to update specific information.
